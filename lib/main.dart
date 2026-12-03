@@ -1,4 +1,4 @@
-import 'package:cartly/features/splash/splash_screen.dart';
+import 'package:cartly/features/splash/views/splash_screen.dart';
 import 'package:cartly/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
