@@ -1,3 +1,4 @@
+import 'package:cartly/features/auth/presentation/views/login_view.dart';
 import 'package:cartly/widgets/cartly_logo.dart';
 import 'package:flutter/material.dart';
 
@@ -57,7 +58,10 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
-        // TODO: Navigate to the next screen (e.g., onboarding or home)
+        // Navigate to the next screen after the animation completes
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (context) => const LoginView()),
+        );
       }
     });
 

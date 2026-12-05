@@ -1,4 +1,4 @@
-import 'package:cartly/features/auth/presentation/views/sign_up_view.dart';
+import 'package:cartly/features/splash/views/splash_screen.dart';
 //import 'package:cartly/features/splash/views/splash_screen.dart';
 import 'package:cartly/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: const SignUpView(),
+      home: const SplashScreen(),
     );
   }
 }
