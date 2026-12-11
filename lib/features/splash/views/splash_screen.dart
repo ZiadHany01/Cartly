@@ -1,6 +1,9 @@
-import 'package:cartly/features/auth/presentation/views/login_view.dart';
+import 'package:cartly/core/di/service_locator.dart';
+import 'package:cartly/core/routing/app_router.dart';
+import 'package:cartly/features/auth/domain/usecases/get_current_user_auth_usecase.dart';
 import 'package:cartly/widgets/cartly_logo.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -58,10 +61,14 @@ class _SplashScreenState extends State<SplashScreen>
 
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
-        // Navigate to the next screen after the animation completes
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (context) => const LoginView()),
+        if (!mounted) {
+          return;
+        }
+        final currentUser = sl<GetCurrentUserAuthUseCase>()().fold(
+          (_) => null,
+          (user) => user,
         );
+        context.go(currentUser != null ? AppRoutes.home : AppRoutes.login);
       }
     });
 

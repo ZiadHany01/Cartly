@@ -1,6 +1,5 @@
-import 'package:cartly/features/auth/presentation/widgets/auth_palette.dart';
+import 'package:cartly/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AuthSecondaryButton extends StatelessWidget {
   const AuthSecondaryButton({super.key, required this.label, this.onPressed});
@@ -16,21 +15,14 @@ class AuthSecondaryButton extends StatelessWidget {
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          foregroundColor: AuthPalette.text,
-          backgroundColor: AuthPalette.surface,
-          side: const BorderSide(color: AuthPalette.surfaceBorder),
+          foregroundColor: AppColors.textPrimary,
+          backgroundColor: AppColors.surface,
+          side: const BorderSide(color: AppColors.surfaceBorder),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(25),
           ),
         ),
-        child: Text(
-          label,
-          style: GoogleFonts.inter(
-            color: AuthPalette.text,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        child: Text(label, style: AppTextStyles.secondaryButton),
       ),
     );
   }

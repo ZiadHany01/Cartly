@@ -1,7 +1,6 @@
-import 'package:cartly/features/auth/presentation/widgets/auth_palette.dart';
+import 'package:cartly/core/theme/app_theme.dart';
 import 'package:cartly/widgets/cartly_logo.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AuthTopBar extends StatelessWidget {
   const AuthTopBar({super.key});
@@ -15,30 +14,23 @@ class AuthTopBar extends StatelessWidget {
           const CartlyLogo.lockup(size: 60),
           const Spacer(),
           Container(
-            height: 23,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            height: 26,
+            padding: const EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
-              color: AuthPalette.surface,
-              borderRadius: BorderRadius.circular(6),
-              border: Border.all(color: AuthPalette.surfaceBorder),
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: AppColors.surfaceBorder),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(
                   Icons.help_outline,
-                  size: 10,
-                  color: AuthPalette.muted,
+                  size: 13,
+                  color: AppColors.textMuted,
                 ),
-                const SizedBox(width: 7),
-                Text(
-                  'Help',
-                  style: GoogleFonts.inter(
-                    color: AuthPalette.muted,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                const SizedBox(width: 6),
+                Text('Help', style: AppTextStyles.badgeLabel),
               ],
             ),
           ),

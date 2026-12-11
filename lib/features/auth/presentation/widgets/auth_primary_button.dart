@@ -1,6 +1,5 @@
-import 'package:cartly/features/auth/presentation/widgets/auth_palette.dart';
+import 'package:cartly/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AuthPrimaryButton extends StatelessWidget {
   const AuthPrimaryButton({
@@ -8,11 +7,13 @@ class AuthPrimaryButton extends StatelessWidget {
     required this.label,
     this.trailingIcon,
     this.onPressed,
+    this.isLoading = false,
   });
 
   final String label;
   final IconData? trailingIcon;
   final VoidCallback? onPressed;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
@@ -20,36 +21,39 @@ class AuthPrimaryButton extends StatelessWidget {
       width: double.infinity,
       height: 56,
       child: ElevatedButton(
-        onPressed: onPressed,
+        onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AuthPalette.accent,
+          backgroundColor: AppColors.accent,
+          disabledBackgroundColor: AppColors.accent.withValues(alpha: 0.7),
           padding: const EdgeInsets.symmetric(horizontal: 18),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(30),
           ),
         ),
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Text(
-              label,
-              style: GoogleFonts.inter(
-                color: AuthPalette.buttonText,
-                fontSize: 15,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            if (trailingIcon != null)
-              Align(
-                alignment: Alignment.centerRight,
-                child: Icon(
-                  trailingIcon,
-                  size: 25,
-                  color: AuthPalette.buttonText,
+        child: isLoading
+            ? const SizedBox(
+                width: 22,
+                height: 22,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.4,
+                  color: AppColors.buttonText,
                 ),
+              )
+            : Stack(
+                alignment: Alignment.center,
+                children: [
+                  Text(label, style: AppTextStyles.primaryButton),
+                  if (trailingIcon != null)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Icon(
+                        trailingIcon,
+                        size: 24,
+                        color: AppColors.buttonText,
+                      ),
+                    ),
+                ],
               ),
-          ],
-        ),
       ),
     );
   }
