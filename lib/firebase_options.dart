@@ -53,7 +53,7 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyBfPUY42LIFMfA8pM9Ktkf1hz88e3NiCoc',
     appId: '1:887738248643:android:d3b39b9acd13441ac9e176',
     messagingSenderId: '887738248643',
-    projectId: 'fir-test-58e15',
+    projectId: 'firebase-test',
     storageBucket: 'fir-test-58e15.firebasestorage.app',
   );
 
