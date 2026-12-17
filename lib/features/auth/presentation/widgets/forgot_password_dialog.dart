@@ -73,7 +73,7 @@ import 'package:cartly/core/utils/auth_validators.dart';
 import 'package:cartly/features/auth/presentation/widgets/auth_primary_button.dart';
 import 'package:cartly/features/auth/presentation/widgets/auth_secondary_button.dart';
 import 'package:cartly/features/auth/presentation/widgets/auth_text_field.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ForgotPasswordDialog extends StatefulWidget {
   const ForgotPasswordDialog({

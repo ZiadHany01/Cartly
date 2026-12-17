@@ -1,6 +1,6 @@
 import 'package:cartly/core/theme/app_theme.dart';
 import 'package:cartly/widgets/cartly_logo.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AuthTopBar extends StatelessWidget {
   const AuthTopBar({super.key});

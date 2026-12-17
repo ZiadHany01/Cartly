@@ -1,5 +1,5 @@
 import 'package:cartly/core/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class AuthPalette {
   static const Color background = AppColors.background;

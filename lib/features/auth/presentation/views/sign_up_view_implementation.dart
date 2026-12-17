@@ -7,7 +7,7 @@ import 'package:cartly/features/auth/presentation/widgets/auth_top_bar.dart';
 import 'package:cartly/features/auth/presentation/widgets/sign_up_footer.dart';
 import 'package:cartly/features/auth/presentation/widgets/sign_up_form.dart';
 import 'package:cartly/features/auth/presentation/widgets/sign_up_header.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
