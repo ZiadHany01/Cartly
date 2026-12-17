@@ -4,7 +4,7 @@ import 'package:cartly/features/auth/presentation/cubit/sign_up_cubit.dart';
 import 'package:cartly/features/auth/presentation/cubit/sign_up_state.dart';
 import 'package:cartly/features/auth/presentation/widgets/auth_primary_button.dart';
 import 'package:cartly/features/auth/presentation/widgets/auth_text_field.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 

@@ -10,9 +10,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class AuthCubit extends Cubit<AuthState> {
   AuthCubit({
     required AuthRepo authRepo,
-    required SignOutAuthUseCase signOutUseCase,
-  }) : _signOutUseCase = signOutUseCase,
-       super(const AuthUnknown()) {
+    required this._signOutUseCase,
+  }) : super(const AuthUnknown()) {
     _subscription = authRepo.authStateChanges.listen(_onUserChanged);
   }
 

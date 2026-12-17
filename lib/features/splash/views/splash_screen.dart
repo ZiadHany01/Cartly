@@ -2,7 +2,7 @@ import 'package:cartly/core/di/service_locator.dart';
 import 'package:cartly/core/routing/app_router.dart';
 import 'package:cartly/features/auth/domain/usecases/get_current_user_auth_usecase.dart';
 import 'package:cartly/widgets/cartly_logo.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 class SplashScreen extends StatefulWidget {

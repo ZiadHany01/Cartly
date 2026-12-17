@@ -5,11 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit({
-    required LoginUseCase loginUseCase,
-    required ResetPasswordAuthUseCase resetPasswordUseCase,
-  }) : _loginUseCase = loginUseCase,
-       _resetPasswordUseCase = resetPasswordUseCase,
-       super(const LoginInitial());
+    required this._loginUseCase,
+    required this._resetPasswordUseCase,
+  }) : super(const LoginInitial());
 
   final LoginUseCase _loginUseCase;
   final ResetPasswordAuthUseCase _resetPasswordUseCase;

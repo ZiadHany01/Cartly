@@ -3,9 +3,8 @@ import 'package:cartly/features/auth/presentation/cubit/sign_up_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SignUpCubit extends Cubit<SignUpState> {
-  SignUpCubit({required SignUpAuthUseCase signUpUseCase})
-    : _signUpUseCase = signUpUseCase,
-      super(const SignUpInitial());
+  SignUpCubit({required this._signUpUseCase})
+    : super(const SignUpInitial());
 
   final SignUpAuthUseCase _signUpUseCase;
 

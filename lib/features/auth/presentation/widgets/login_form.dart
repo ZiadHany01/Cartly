@@ -5,7 +5,7 @@ import 'package:cartly/features/auth/presentation/cubit/login_state.dart';
 import 'package:cartly/features/auth/presentation/widgets/auth_primary_button.dart';
 import 'package:cartly/features/auth/presentation/widgets/auth_text_field.dart';
 import 'package:cartly/features/auth/presentation/widgets/forgot_password_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 

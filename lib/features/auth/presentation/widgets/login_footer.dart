@@ -1,6 +1,6 @@
 import 'package:cartly/core/routing/app_router.dart';
 import 'package:cartly/core/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 

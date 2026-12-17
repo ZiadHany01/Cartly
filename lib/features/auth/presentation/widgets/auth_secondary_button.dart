@@ -1,5 +1,5 @@
 import 'package:cartly/core/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AuthSecondaryButton extends StatelessWidget {
   const AuthSecondaryButton({super.key, required this.label, this.onPressed});
