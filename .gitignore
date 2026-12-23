@@ -48,3 +48,42 @@ app.*.map.json
 # Generated plugins
 linux/flutter/generated_plugins.cmake
 windows/flutter/generated_plugins.cmake
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+*service-account*.json
+*credentials*.json
+
+# Firebase config (keep out of repo if you want a clean public repo)
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+lib/firebase_options.dart
+**/firebase_app_id_file.json
+.firebase/
+.firebaserc
+firebase-debug.log
+firestore-debug.log
+
+# Signing & keystores (safety net at repo root)
+key.properties
+*.jks
+*.keystore
+
+# Extra OS / IDE / Flutter artifacts
+Thumbs.db
+desktop.ini
+.vscode/
+.flutter-plugins
+.packages
+flutter_*.png
+
+# AI assistant rules
+.agents/
+GEMINI.md
+.github/copilot-instructions.md
