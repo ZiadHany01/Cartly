@@ -8,19 +8,19 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit({
-    required AuthRepo authRepo,
-    required this._signOutUseCase,
-  }) : super(const AuthUnknown()) {
+  AuthCubit({required AuthRepo authRepo, required this._signOutUseCase})
+    : _authRepo = authRepo,
+      super(const AuthUnknown()) {
     _subscription = authRepo.authStateChanges.listen(_onUserChanged);
   }
-
+  final AuthRepo _authRepo;
   final SignOutAuthUseCase _signOutUseCase;
   late final StreamSubscription<UserEntity?> _subscription;
 
   void _onUserChanged(UserEntity? user) {
     if (user != null) {
-      emit(AuthAuthenticated(user: user));
+      final cachedName = _authRepo.getCachedUserName();
+      emit(AuthAuthenticated(user: user, cachedName: cachedName));
     } else {
       emit(const AuthUnauthenticated());
     }

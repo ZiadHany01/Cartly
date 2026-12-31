@@ -1,3 +1,4 @@
+import 'package:cartly/core/config/cache_helper.dart';
 import 'package:cartly/core/di/service_locator.dart';
 import 'package:cartly/core/routing/app_router.dart';
 import 'package:cartly/core/theme/app_theme.dart';
@@ -9,8 +10,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final cacheHelper = await CacheHelper.create();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await setupServiceLocator();
+  await setupServiceLocator(cacheHelper);
   runApp(const CartlyApp());
 }
 

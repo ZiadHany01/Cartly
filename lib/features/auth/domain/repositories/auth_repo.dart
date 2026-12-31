@@ -21,4 +21,5 @@ abstract class AuthRepo {
   Either<Failure, UserEntity?> getCurrentUser();
 
   Stream<UserEntity?> get authStateChanges;
+  String? getCachedUserName();
 }

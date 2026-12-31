@@ -1,3 +1,4 @@
+import 'package:cartly/core/config/cache_helper.dart';
 import 'package:cartly/features/auth/data/datasources/auth_remote_datasource.dart';
 import 'package:cartly/features/auth/data/repositories/auth_repo_impl.dart';
 import 'package:cartly/features/auth/domain/repositories/auth_repo.dart';
@@ -14,7 +15,7 @@ import 'package:get_it/get_it.dart';
 
 final GetIt sl = GetIt.instance;
 
-Future<void> setupServiceLocator() async {
+Future<void> setupServiceLocator(CacheHelper cacheHelper) async {
   if (!sl.isRegistered<FirebaseAuth>()) {
     sl.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
   }
@@ -24,9 +25,13 @@ Future<void> setupServiceLocator() async {
       () => AuthRemoteDataSourceImpl(sl()),
     );
   }
-
+  if (!sl.isRegistered<CacheHelper>()) {
+    sl.registerSingleton<CacheHelper>(cacheHelper);
+  }
   if (!sl.isRegistered<AuthRepo>()) {
-    sl.registerLazySingleton<AuthRepo>(() => AuthRepoImpl(sl()));
+    sl.registerLazySingleton<AuthRepo>(
+      () => AuthRepoImpl(sl(), cacheHelper: sl()),
+    );
   }
 
   if (!sl.isRegistered<LoginUseCase>()) {

@@ -1,3 +1,4 @@
+import 'package:cartly/core/config/cache_helper.dart';
 import 'package:cartly/core/errors/exceptions.dart';
 import 'package:cartly/core/errors/failures.dart';
 import 'package:cartly/core/utils/auth_validators.dart';
@@ -85,6 +86,53 @@ class _FakeAuthRemoteDataSource implements AuthRemoteDataSource {
   }
 }
 
+// add _FakeCacheHelper
+class _FakeCacheHelper implements CacheHelper {
+  final Map<String, dynamic> _storage = {};
+  Future<void> clear() async {
+    _storage.clear();
+  }
+
+  Future<bool> containsKey(String key) async {
+    return _storage.containsKey(key);
+  }
+
+  Future<void> remove(String key) async {
+    _storage.remove(key);
+  }
+
+  Future<void> setBool(String key, bool value) async {
+    _storage[key] = value;
+  }
+
+  Future<void> setString(String key, String value) async {
+    _storage[key] = value;
+  }
+
+  Future<bool?> getBool(String key) async {
+    return _storage[key] as bool?;
+  }
+
+  Future<String?> getString(String key) async {
+    return _storage[key] as String?;
+  }
+
+  @override
+  String? getUserName() {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> removeUserName() {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<bool> setUserName(String name) {
+    throw UnimplementedError();
+  }
+}
+
 void main() {
   group('UserEntity & UserModel', () {
     test('UserEntity supports value equality and copyWith', () {
@@ -122,10 +170,12 @@ void main() {
   group('AuthRepoImpl & Cubits', () {
     late _FakeAuthRemoteDataSource dataSource;
     late AuthRepoImpl repo;
+    late CacheHelper cacheHelper;
 
     setUp(() {
       dataSource = _FakeAuthRemoteDataSource();
-      repo = AuthRepoImpl(dataSource);
+      cacheHelper = _FakeCacheHelper();
+      repo = AuthRepoImpl(dataSource, cacheHelper: cacheHelper);
     });
 
     test('AuthRepoImpl maps AuthException to AuthFailure', () async {

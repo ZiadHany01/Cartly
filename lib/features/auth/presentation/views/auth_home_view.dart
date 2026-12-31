@@ -17,11 +17,20 @@ class AuthHomeView extends StatelessWidget {
       listenWhen: (previous, current) => current is AuthUnauthenticated,
       listener: (context, state) => context.go(AppRoutes.login),
       builder: (context, state) {
-        final user = state is AuthAuthenticated ? state.user : null;
-        final greetingName = (user?.displayName?.isNotEmpty ?? false)
-            ? user!.displayName!
-            : (user?.email ?? 'Cartly Shopper');
-
+        final userState = state is AuthAuthenticated ? state : null;
+        final user = userState?.user;
+        final displayName = user?.displayName?.trim();
+        final cachedName = userState?.cachedName?.trim();
+        //final greetingName = (user?.displayName?.isNotEmpty ?? false)
+        //    ? user!.displayName!
+        //    : (user?.email ?? 'Cartly Shopper');
+        final greetingName = (displayName != null && displayName.isNotEmpty)
+            ? displayName
+            : ((cachedName != null && cachedName.isNotEmpty)
+                  ? cachedName
+                  : (user?.email.isNotEmpty == true
+                        ? user!.email
+                        : 'Cartly Shopper'));
         return Scaffold(
           backgroundColor: AppColors.background,
           body: SafeArea(

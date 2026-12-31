@@ -13,8 +13,8 @@ final class AuthUnknown extends AuthState {
 }
 
 final class AuthAuthenticated extends AuthState {
-  const AuthAuthenticated({required this.user});
-
+  const AuthAuthenticated({required this.user, this.cachedName});
+  final String? cachedName;
   final UserEntity user;
 
   @override
